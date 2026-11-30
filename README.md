@@ -10,12 +10,11 @@ Personal portfolio website (single-page, plain HTML, CSS and JavaScript) for Bus
 ## Projects
 
 1. Es SiGemoy: sales, cost and profit analysis (Excel, Power BI)
-2. Undergraduate thesis: business plan for Es SiGemoy, frozen fruit expansion (feasibility study: NPV, IRR, payback)
-3. Blue Bird Taxi: demand and fleet utilization analysis (MySQL, Python, statistics)
-4. Blue Bird Operations Monitoring Dashboard (Tableau, continuation of the Blue Bird analysis)
-5. NYC Green Taxi carbon emissions and EV charging gap (data storytelling, BigQuery, Python)
-6. Indonesia Well-being: statistical analysis of the World Happiness Report (Python, statistics)
-7. Employee Data Management & Validation System (Python console application)
+2. Blue Bird Taxi: demand and fleet utilization analysis (MySQL, Python, statistics)
+3. Blue Bird Operations Monitoring Dashboard (Tableau, continuation of the Blue Bird analysis)
+4. NYC Green Taxi carbon emissions and EV charging gap (data storytelling, BigQuery, Python)
+5. Indonesia Well-being: statistical analysis of the World Happiness Report (Python, statistics)
+6. Employee Data Management & Validation System (Python console application)
 
 Each project card has a short summary, three dropdowns (Context / Problem, Key Findings, Impact / Recommendations) and links to code, dashboard or report where available.
 

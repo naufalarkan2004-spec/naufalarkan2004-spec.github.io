@@ -318,6 +318,25 @@ section::before{content:"";display:block;height:9px;margin-bottom:52px;
 .thumb:hover img,.thumb:focus-within img,.proj:hover .thumb img,.proj:focus-within .thumb img{filter:none;transform:scale(1.04)}
 .thumb:hover::after,.thumb:focus-within::after,.proj:hover .thumb::after,.proj:focus-within .thumb::after{opacity:0}
 @media (hover:none){.thumb img{filter:grayscale(.2) sepia(.1) hue-rotate(215deg) saturate(1)}.thumb::after{opacity:.35}}
+@media (prefers-reduced-motion:no-preference){
+  html.par .thumb img{scale:1.08;translate:0 var(--py,0%)}
+  html.par .thumb:hover img,html.par .proj:hover .thumb img{scale:1.11}
+}
+/* extra scroll animations */
+.row{position:relative;overflow:hidden}
+.row::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(var(--lav),var(--deep));transform-origin:top;border-radius:0 3px 3px 0}
+.hook{position:relative;overflow:hidden}
+@media (prefers-reduced-motion:no-preference){
+  @keyframes chippop{from{opacity:0;transform:translateY(10px) scale(.85)}to{opacity:1;transform:none}}
+  @keyframes barin{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+  @keyframes sweep{from{transform:translateX(-120%)}to{transform:translateX(120%)}}
+  .js .rv:not(.in) .sk-chips li{opacity:0}
+  .js .rv.in .sk-chips li{animation:chippop .5s cubic-bezier(.34,1.56,.64,1) both;animation-delay:calc(.12s + var(--i,0) * 35ms)}
+  .js .row.rv:not(.in)::before{transform:scaleY(0)}
+  .js .row.rv.in::before{animation:barin .9s .25s cubic-bezier(.16,1,.3,1) both}
+  .js .proj.rv.in .hook::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);pointer-events:none;animation:sweep 1.1s .6s ease-out both}
+}
+@media (prefers-reduced-motion:reduce){.row::before{transform:none}}
 @media (prefers-reduced-motion:reduce){.thumb img,.thumb::after{transition:none}.thumb:hover img{transform:none}}
 .proj h3{font-size:1.3rem;margin-bottom:10px;font-weight:700;line-height:1.25}
 .proj .badge{position:absolute;z-index:2;margin:12px 0 0 12px;box-shadow:0 2px 8px rgba(23,22,34,.15)}
@@ -603,18 +622,6 @@ main,.top nav,footer,.brand,.hero-copy{transition:opacity .22s ease,filter .22s 
             <a class="btn ghost small" href="https://github.com/naufalarkan2004-spec/Es_SiGemoy_FnB_Data_Entry_Management_Analysis/blob/main/Es_SiGemoy_Dashboard.pbix" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Power BI file</a>
             <a class="btn ghost small" id="rep-sigemoy" href="#" target="_blank" rel="noopener" hidden><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Report</a>
           </div>
-        </div>
-      </article>
-      <article class="proj" id="thesis-card">
-        <div>
-          <div class="thumb"><img src="assets/projects/sigemoy-thesis.jpg" alt="Four figures from the Es SiGemoy frozen fruit feasibility analysis: NPV Rp24.4M, profitability index 5.65, IRR 183%, discounted payback about 15 months" width="1200" height="800" loading="lazy"></div><ul class="cats"><li>Business Planning</li><li>Financial Analysis</li></ul><h3>Undergraduate Thesis: Business Plan for Es SiGemoy (Frozen Fruit Expansion)</h3>
-          <p class="desc">Entrepreneurship thesis at FEB Universitas Brawijaya: a business plan for my own drink business, Es SiGemoy, in Cianjur.</p>
-          <button type="button" class="hook"><span class="hook-k">Key finding:</span><span class="hook-t">Seasonal fruit supply was the main cost risk, so I designed a frozen fruit line. Payback: about 15 months.</span><span class="hook-go">See why<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span></button><div class="more">
-            <details><summary>Context / Problem</summary><ul><li>Es SiGemoy&rsquo;s main cost risk was seasonal fruit supply.</li><li>I used BPS price and production data for avocado and jackfruit in Cianjur, plus semi-structured interviews with employees, customers and suppliers.</li></ul></details>
-            <details><summary>Key Findings</summary><ul><li>Seasonal fruit supply was identified as the main cost risk.</li><li>Investment feasibility on a Rp5.25 million equipment investment: NPV Rp24.4 million, profitability index 5.65, IRR 183% and a discounted payback period of about 15 months.</li></ul></details>
-            <details><summary>Impact / Recommendations</summary><ul><li>Designed a frozen fruit line (vacuum-sealed frozen jackfruit and avocado) to keep supply stable and to sell to other local businesses.</li><li>Wrote SOPs for procurement and production.</li></ul></details>
-          </div>
-          <ul class="tags"><li>Feasibility Study</li><li>NPV</li><li>IRR</li><li>Business Planning</li></ul>
         </div>
       </article>
 
@@ -1210,6 +1217,19 @@ function T(s){return (document.documentElement.lang==="id"&&I18N_ID[s])||s}
   window.addEventListener("load",function(){ W=t.offsetWidth; m.scrollLeft=1; pos=1 });
   W=t.offsetWidth; m.scrollLeft=1; pos=1; requestAnimationFrame(tick);
 })();
+(function(){
+  try{
+    if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+    var ts=[].slice.call(document.querySelectorAll(".thumb img"));
+    if(!ts.length)return;
+    document.documentElement.classList.add("par");
+    var t=0;
+    function upd(){t=0;var h=innerHeight;ts.forEach(function(im){var r=im.parentNode.getBoundingClientRect();if(r.bottom<0||r.top>h)return;var p=((r.top+r.height/2)/h-.5)*2;p=Math.max(-1,Math.min(1,p));im.style.setProperty("--py",(p*-3.5).toFixed(2)+"%")})}
+    addEventListener("scroll",function(){if(!t)t=requestAnimationFrame(upd)},{passive:true});
+    addEventListener("resize",upd);upd();
+  }catch(e){}
+})();
+(function(){try{document.querySelectorAll(".sk-chips").forEach(function(u){[].forEach.call(u.children,function(li,i){li.style.setProperty("--i",Math.min(i,14))})})}catch(e){}})();
 </script>
 </body>
 </html>
