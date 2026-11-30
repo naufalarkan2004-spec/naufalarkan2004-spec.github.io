@@ -589,6 +589,7 @@ main,.top nav,footer,.brand,.hero-copy{transition:opacity .22s ease,filter .22s 
             <a class="btn solid small" href="https://github.com/naufalarkan2004-spec/Es_SiGemoy_FnB_Data_Entry_Management_Analysis" target="_blank" rel="noopener"><svg class="ic " aria-hidden="true"><use href="#i-gh"/></svg>View code on GitHub</a>
             <a class="btn ghost small" href="https://github.com/naufalarkan2004-spec/Es_SiGemoy_FnB_Data_Entry_Management_Analysis/blob/main/Es_SiGemoy_Final.xlsx" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Excel workbook</a>
             <a class="btn ghost small" href="https://github.com/naufalarkan2004-spec/Es_SiGemoy_FnB_Data_Entry_Management_Analysis/blob/main/Es_SiGemoy_Dashboard.pbix" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Power BI file</a>
+            <a class="btn ghost small" id="rep-sigemoy" href="#" target="_blank" rel="noopener" hidden><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Report</a>
           </div>
         </div>
       </article>
@@ -920,7 +921,7 @@ var CONFIG = {
   cvUrlId: "assets/Naufal-Arkan-Muhana-CV-ID.pdf",   // downloaded when the site language is Indonesian
   dashboardUrl: "https://public.tableau.com/views/BluebirdDashboardNewest/1Overview?:language=en-US&:display_count=n&:origin=viz_share_link",   // public Tableau / Looker Studio link
   formEndpoint: "https://formspree.io/f/xwlljogq",   // Formspree form for the contact form
-  reports: { bluebird: "https://canva.link/ze19sn6vrlg8ugp", happiness: "https://canva.link/umo5u4q1dom6t2a", nyc: "https://canva.link/5fxhmysa5uh9aw7", employee: "https://canva.link/syqfb65oh132vac", churn: "" },   // link or file for each project report, e.g. "assets/reports/bluebird.pdf"
+  reports: { sigemoy: "https://canva.link/qpqjlaiu0hmb368", bluebird: "https://canva.link/ze19sn6vrlg8ugp", happiness: "https://canva.link/umo5u4q1dom6t2a", nyc: "https://canva.link/5fxhmysa5uh9aw7", employee: "https://canva.link/syqfb65oh132vac", churn: "" },   // link or file for each project report, e.g. "assets/reports/bluebird.pdf"
   dashboardTool: "Tableau"   // or "Looker Studio"
 };
 (function(){
@@ -967,7 +968,7 @@ var CONFIG = {
     $("dash-link").href = CONFIG.dashboardUrl; $("dash-link").hidden = false;
     $("dashboard-card").classList.remove("pending");
   }
-  [["bluebird","rep-bluebird"],["nyc","rep-nyc"],["happiness","rep-happiness"],["employee","rep-employee"]].forEach(function(p){
+  [["sigemoy","rep-sigemoy"],["bluebird","rep-bluebird"],["nyc","rep-nyc"],["happiness","rep-happiness"],["employee","rep-employee"]].forEach(function(p){
     var u=CONFIG.reports&&CONFIG.reports[p[0]],a=$(p[1]); if(u&&a){a.href=u;a.hidden=false}
   });
 })();
